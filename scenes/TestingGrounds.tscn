@@ -1,22 +1,85 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3adoknls3sx6"]
+[gd_scene load_steps=9 format=3 uid="uid://b3adoknls3sx6"]
+
+[ext_resource type="Script" uid="uid://bqoo70loa5yk3" path="res://scripts/TestingGrounds.cs" id="1_avs5c"]
+[ext_resource type="PackedScene" uid="uid://dvwl85qyjj2xj" path="res://scenes/player.tscn" id="1_ubrfl"]
+[ext_resource type="Material" uid="uid://rbjq63hcicsn" path="res://content/mat4.tres" id="2_1bywa"]
+[ext_resource type="PackedScene" uid="uid://bovscmq2vugxb" path="res://Scenes/monster.tscn" id="2_guae6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d54us"]
-size = Vector3(50, 0.1, 50)
+size = Vector3(70, 0.1, 70)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ubrfl"]
-size = Vector3(50, 0.1, 50)
+size = Vector3(70, 0.1, 70)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vvorx"]
+
+[sub_resource type="Curve3D" id="Curve3D_1bywa"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.754944, 0.79129934, 10.330808, 0, 0, 0, 0, 0, 0, -9.6907425, 0.79129934, -11.319411, 0, 0, 0, 0, 0, 0, 9.6613035, 0.79129934, -11.319411, 0, 0, 0, 0, 0, 0, 9.73017, 0.79129934, 10.12789),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [node name="Main" type="Node"]
+script = ExtResource("1_avs5c")
+MobScene = ExtResource("2_guae6")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
 
-[node name="Ground" type="CollisionShape3D" parent="StaticBody3D"]
+[node name="GCollide" type="CollisionShape3D" parent="Ground"]
 shape = SubResource("BoxShape3D_d54us")
 
-[node name="GMesh" type="MeshInstance3D" parent="StaticBody3D"]
+[node name="GMesh" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("BoxMesh_ubrfl")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.3469357, 0.9378889, 0, -0.9378889, 0.3469357, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.77933794, 0.6266039, 0, -0.6266039, -0.77933794, 0, 0, 0)
 shadow_enabled = true
 metadata/_edit_lock_ = true
+
+[node name="Player" parent="." instance=ExtResource("1_ubrfl")]
+
+[node name="Marker3D" type="Marker3D" parent="."]
+transform = Transform3D(-1, -6.181724e-08, 6.181724e-08, 0, 0.70710677, 0.70710677, -8.742278e-08, 0.70710677, -0.70710677, 0, 6, -6)
+
+[node name="Camera3D" type="Camera3D" parent="Marker3D"]
+projection = 1
+size = 13.622
+far = 63.6
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.773832, 0, 10.129295)
+material_override = ExtResource("2_1bywa")
+mesh = SubResource("CylinderMesh_vvorx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.676687, 0, -11.234451)
+material_override = ExtResource("2_1bywa")
+mesh = SubResource("CylinderMesh_vvorx")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.638424, 0, -11.234451)
+material_override = ExtResource("2_1bywa")
+mesh = SubResource("CylinderMesh_vvorx")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.756267, 0, 10.357407)
+material_override = ExtResource("2_1bywa")
+mesh = SubResource("CylinderMesh_vvorx")
+
+[node name="SpawnPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_1bywa")
+
+[node name="SpawnLoc" type="PathFollow3D" parent="SpawnPath"]
+transform = Transform3D(0.9999956, 0, -0.002965378, 0, 1, 0, 0.002965378, 0, 0.9999956, -9.754944, 0.79129934, 10.330808)
+
+[node name="MonsterSpawner" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="MonsterSpawner" to="." method="_on_timer_timeout"]

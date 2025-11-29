@@ -1,18 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://dvwl85qyjj2xj"]
+[gd_scene load_steps=5 format=3 uid="uid://dvwl85qyjj2xj"]
 
 [ext_resource type="Script" uid="uid://djueqfek4lw2u" path="res://scripts/Player.cs" id="1_v0iea"]
+[ext_resource type="Material" uid="uid://df6wnr2q0spbw" path="res://content/mat1.tres" id="2_cvnsp"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_f60y1"]
+material = ExtResource("2_cvnsp")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
 
 [node name="Player" type="CharacterBody3D"]
+collision_mask = 6
 script = ExtResource("1_v0iea")
 
 [node name="Pivot" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("2_cvnsp")
 mesh = SubResource("CapsuleMesh_f60y1")
 skeleton = NodePath("../..")
 
