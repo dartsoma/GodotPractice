@@ -6,6 +6,7 @@ public partial class TestingGrounds : Node
 
 	public override void _Ready(){
 		_player = GetNode<Player>("Player");
+		 GetNode<Button>("UI/Retry").Hide();
 	}
 
 	[Export]
@@ -30,7 +31,12 @@ public partial class TestingGrounds : Node
 
 	private void _on_player_hit()
     {
-     GetNode<Timer>("MonsterTimer").Stop();
+     GetNode<Timer>("MonsterSpawner").Stop();
+	 GetNode<Button>("UI/Retry").Show();
     }
+	private void _on_button_pressed()
+{
+        GetTree().ReloadCurrentScene();
+}
 
 }

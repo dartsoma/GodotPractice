@@ -101,12 +101,12 @@ offset_left = -319.0
 offset_top = -224.0
 offset_right = -223.0
 offset_bottom = -182.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
 theme_override_font_sizes/font_size = 30
-text = "Score: "
+text = "Score: 0"
 script = ExtResource("5_y6r16")
 
-[node name="Button" type="Button" parent="UI"]
+[node name="Retry" type="Button" parent="UI"]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5
@@ -122,3 +122,4 @@ text = "Retry?"
 
 [connection signal="Hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="MonsterSpawner" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="UI/Retry" to="." method="_on_button_pressed"]
