@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dvwl85qyjj2xj"]
+[gd_scene load_steps=6 format=3 uid="uid://dvwl85qyjj2xj"]
 
 [ext_resource type="Script" uid="uid://djueqfek4lw2u" path="res://scripts/Player.cs" id="1_v0iea"]
 [ext_resource type="Material" uid="uid://df6wnr2q0spbw" path="res://content/mat1.tres" id="2_cvnsp"]
@@ -7,6 +7,10 @@
 material = ExtResource("2_cvnsp")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g2els"]
+height = 0.25
+radius = 0.6
 
 [node name="Player" type="CharacterBody3D"]
 collision_mask = 6
@@ -23,3 +27,15 @@ skeleton = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_v0iea")
+
+[node name="MonsterDetector" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89970803, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Hurtbox" type="CollisionShape3D" parent="MonsterDetector"]
+shape = SubResource("CylinderShape3D_g2els")
+debug_color = Color(0.9529412, 0, 0.5529412, 0.7411765)
+
+[connection signal="body_entered" from="MonsterDetector" to="." method="_on_monster_detector_body_entered"]

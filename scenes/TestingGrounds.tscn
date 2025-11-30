@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://b3adoknls3sx6"]
+[gd_scene load_steps=11 format=3 uid="uid://b3adoknls3sx6"]
 
 [ext_resource type="Script" uid="uid://bqoo70loa5yk3" path="res://scripts/TestingGrounds.cs" id="1_avs5c"]
 [ext_resource type="PackedScene" uid="uid://dvwl85qyjj2xj" path="res://scenes/player.tscn" id="1_ubrfl"]
 [ext_resource type="Material" uid="uid://rbjq63hcicsn" path="res://content/mat4.tres" id="2_1bywa"]
-[ext_resource type="PackedScene" uid="uid://bovscmq2vugxb" path="res://Scenes/monster.tscn" id="2_guae6"]
+[ext_resource type="PackedScene" uid="uid://b3ubeqlivw4e4" path="res://scenes/monster.tscn" id="2_guae6"]
+[ext_resource type="Script" uid="uid://p7ppgm0hn8cr" path="res://scripts/ScoreL.cs" id="5_y6r16"]
+[ext_resource type="Theme" uid="uid://dlvb1c332vdgy" path="res://content/button.tres" id="6_va5lc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d54us"]
 size = Vector3(70, 0.1, 70)
@@ -41,6 +43,7 @@ shadow_enabled = true
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." instance=ExtResource("1_ubrfl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117435575, 0)
 
 [node name="Marker3D" type="Marker3D" parent="."]
 transform = Transform3D(-1, -6.181724e-08, 6.181724e-08, 0, 0.70710677, 0.70710677, -8.742278e-08, 0.70710677, -0.70710677, 0, 6, -6)
@@ -82,4 +85,40 @@ transform = Transform3D(0.9999956, 0, -0.002965378, 0, 1, 0, 0.002965378, 0, 0.9
 wait_time = 0.5
 autostart = true
 
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreL" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = -319.0
+offset_top = -224.0
+offset_right = -223.0
+offset_bottom = -182.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Score: "
+script = ExtResource("5_y6r16")
+
+[node name="Button" type="Button" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -40.0
+offset_right = 95.5
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_va5lc")
+text = "Retry?"
+
+[connection signal="Hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="MonsterSpawner" to="." method="_on_timer_timeout"]

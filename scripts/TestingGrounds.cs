@@ -1,10 +1,12 @@
 using Godot;
-using System;
-using System.Threading;
 
 public partial class TestingGrounds : Node
 {
-	// Do once
+	private Player _player;
+
+	public override void _Ready(){
+		_player = GetNode<Player>("Player");
+	}
 
 	[Export]
     public PackedScene MobScene { get; set; }
@@ -18,11 +20,17 @@ public partial class TestingGrounds : Node
 		
 		mobSpawnLocation.ProgressRatio = GD.Randf();
 
-		Vector3 playerPosition = GetNode<Player>("Player").Position;
+		Vector3 playerPosition = _player.Position;
 		mon.Initialize(mobSpawnLocation.Position, playerPosition);
 
 		AddChild(mon);
-		GD.Print("Spawned");
+
+		mon.Squashed += GetNode<ScoreL>("UI/ScoreL").OnMonSquashed;
+    }
+
+	private void _on_player_hit()
+    {
+     GetNode<Timer>("MonsterTimer").Stop();
     }
 
 }

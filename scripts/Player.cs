@@ -14,6 +14,10 @@ public partial class Player : CharacterBody3D
     
     [Export]
         public int BounceImpulse { get; set; } = 16;    
+
+    [Signal]
+    public delegate void HitEventHandler(); 
+
 	private Vector3 _targetVelocity = Vector3.Zero;
     public override void _PhysicsProcess(double delta)
     {
@@ -43,6 +47,7 @@ public partial class Player : CharacterBody3D
             GetNode<Node3D>("Pivot").Basis = Basis.LookingAt(direction);
         }
 
+        
         _targetVelocity = direction * speed;
         _targetVelocity.Y = Velocity.Y;
 
@@ -51,31 +56,48 @@ public partial class Player : CharacterBody3D
             _targetVelocity.Y -= fallingSpeed * (float)delta;
         }
 
-        Velocity = _targetVelocity;
-        MoveAndSlide();
-
-
 
         if (IsOnFloor() && Input.IsActionJustPressed("jump"))
         {   
             _targetVelocity.Y = JumpImpulse;
         }
-        for (int index = 0; index < GetSlideCollisionCount(); index++)
+
+    for (int index = 0; index < GetSlideCollisionCount(); index++)
+    {
+    
+        KinematicCollision3D collision = GetSlideCollision(index);
+
+        if (collision.GetCollider() is Monster mon)
         {
-            KinematicCollision3D collision = GetSlideCollision(index);
 
-            
-            if (collision.GetCollider() is Monster mon)
+            if (Vector3.Up.Dot(collision.GetNormal()) > 0.1f)
             {
- 
-                if (Vector3.Up.Dot(collision.GetNormal()) > 0.1f)
-                {
-                    _targetVelocity.Y = BounceImpulse;
-                    break;
-                }
+
+                mon.Squash();
+                _targetVelocity.Y += BounceImpulse;
+
+                break;
             }
+        }
     }
+        Velocity = _targetVelocity;
+        MoveAndSlide();
 
     }
+
+
+private void Die()
+{
+    EmitSignal(SignalName.Hit);
+    QueueFree();
+}
+
+
+    private void _on_monster_detector_body_entered(Node3D body)
+    {
+    Die();
+    }
+
+
 
 }
