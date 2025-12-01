@@ -35,10 +35,11 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_d54us")
 
 [node name="GMesh" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030628204, -9.536743e-07, -0.063492775)
 mesh = SubResource("BoxMesh_ubrfl")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -0.77933794, 0.6266039, 0, -0.6266039, -0.77933794, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.08715577, 0.9961947, 0, -0.9961947, -0.08715577, 0, 0, 0)
 shadow_enabled = true
 metadata/_edit_lock_ = true
 
@@ -46,12 +47,13 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117435575, 0)
 
 [node name="Marker3D" type="Marker3D" parent="."]
-transform = Transform3D(-1, -6.181724e-08, 6.181724e-08, 0, 0.70710677, 0.70710677, -8.742278e-08, 0.70710677, -0.70710677, 0, 6, -6)
+transform = Transform3D(-1, -6.181724e-08, 6.181724e-08, 0, 0.70710677, 0.70710677, -8.742278e-08, 0.70710677, -0.70710677, 0, 11.081957, -10.4545555)
 
 [node name="Camera3D" type="Camera3D" parent="Marker3D"]
 projection = 1
 size = 13.622
-far = 63.6
+near = 0.003
+far = 134.64
 
 [node name="Bounds" type="Node3D" parent="."]
 
@@ -66,7 +68,7 @@ material_override = ExtResource("2_1bywa")
 mesh = SubResource("CylinderMesh_vvorx")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.638424, 0, -11.234451)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.607796, -9.536743e-07, -11.297944)
 material_override = ExtResource("2_1bywa")
 mesh = SubResource("CylinderMesh_vvorx")
 
@@ -76,14 +78,11 @@ material_override = ExtResource("2_1bywa")
 mesh = SubResource("CylinderMesh_vvorx")
 
 [node name="SpawnPath" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5671351, 0)
 curve = SubResource("Curve3D_1bywa")
 
 [node name="SpawnLoc" type="PathFollow3D" parent="SpawnPath"]
 transform = Transform3D(0.9999956, 0, -0.002965378, 0, 1, 0, 0.002965378, 0, 0.9999956, -9.754944, 0.79129934, 10.330808)
-
-[node name="MonsterSpawner" type="Timer" parent="."]
-wait_time = 0.5
-autostart = true
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
@@ -95,13 +94,35 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ScoreL" type="Label" parent="UI"]
-layout_mode = 0
-offset_left = -319.0
-offset_top = -224.0
-offset_right = -223.0
-offset_bottom = -182.0
-theme_override_colors/font_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+[node name="Backdrop" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -394.0
+offset_top = -270.0
+offset_right = 385.0
+offset_bottom = -173.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
+[node name="ScoreL" type="Label" parent="UI/Backdrop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.5
+offset_top = -21.0
+offset_right = 56.5
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8352941, 0.8352941, 0.8352941, 1)
 theme_override_font_sizes/font_size = 30
 text = "Score: 0"
 script = ExtResource("5_y6r16")
@@ -120,6 +141,15 @@ grow_vertical = 2
 theme = ExtResource("6_va5lc")
 text = "Retry?"
 
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.07
+autostart = true
+
+[node name="MonsterSpawner" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
 [connection signal="Hit" from="Player" to="." method="_on_player_hit"]
-[connection signal="timeout" from="MonsterSpawner" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="UI/Retry" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="UI/Backdrop/ScoreL" method="_on_timer_timeout"]
+[connection signal="timeout" from="MonsterSpawner" to="." method="_on_timer_timeout"]

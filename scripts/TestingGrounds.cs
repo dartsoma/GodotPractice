@@ -26,7 +26,7 @@ public partial class TestingGrounds : Node
 
 		AddChild(mon);
 
-		mon.Squashed += GetNode<ScoreL>("UI/ScoreL").OnMonSquashed;
+		mon.Squashed += GetNode<ScoreL>("UI/Backdrop/ScoreL").OnMonSquashed;
     }
 
 	private void _on_player_hit()

@@ -23,34 +23,40 @@ script = ExtResource("1_ujuxu")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.2, 0)
 material_override = ExtResource("1_xhoai")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/MeshInstance3D"]
 transform = Transform3D(0.7758461, 0, 0, 0, 0.5964454, 0, 0, 0, 0.75095606, 0, 0.2, 0)
 material_override = ExtResource("1_xhoai")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/MeshInstance3D"]
 transform = Transform3D(0.31180346, 0, 0, 0, 0.62593657, 0, 0, 0, 0.10108111, -0.2817879, -0.02498135, 0.5171462)
 material_override = ExtResource("2_i44lo")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 skeleton = NodePath("../MeshInstance3D")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D/MeshInstance3D"]
 transform = Transform3D(0.09306845, 0, 0, 0, 0.25522086, 0, 0, 0, 0.057235535, -0.2817879, -0.02498135, 0.573938)
 material_override = ExtResource("3_hyvb2")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 skeleton = NodePath("../MeshInstance3D")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D/MeshInstance3D"]
 transform = Transform3D(0.31180346, 0, 0, 0, 0.62593657, 0, 0, 0, 0.10108111, 0.26648667, -0.02498135, 0.5171462)
 material_override = ExtResource("2_i44lo")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 skeleton = NodePath("../MeshInstance3D")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D/MeshInstance3D"]
 transform = Transform3D(0.09306845, 0, 0, 0, 0.25522086, 0, 0, 0, 0.057235535, 0.26648667, -0.02498135, 0.573938)
 material_override = ExtResource("3_hyvb2")
+cast_shadow = 0
 mesh = SubResource("BoxMesh_rpp4a")
 skeleton = NodePath("../MeshInstance3D")
 
@@ -61,4 +67,8 @@ shape = SubResource("BoxShape3D_xhoai")
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
 aabb = AABB(-0.5478575, -0.017709136, -0.6361381, 1.095715, 0.547137, 1.2722762)
 
+[node name="ChargeWait" type="Timer" parent="."]
+wait_time = 0.5
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_leaves_view"]
+[connection signal="timeout" from="ChargeWait" to="." method="_wait_till_charge"]
